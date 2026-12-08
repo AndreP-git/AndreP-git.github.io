@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Andrea Proia</title>
+<meta name="description" content="Andrea Proia is a PhD student at the University of Bologna working on the energy efficiency of LLM inference on HPC systems.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Andrea Proia">
+<meta property="og:description" content="PhD student at the University of Bologna. Energy efficiency of LLM inference on HPC systems.">
+<meta property="og:url" content="https://andrep-git.github.io/">
+<meta property="og:image" content="https://andrep-git.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an academic homepage in the Jon Barron tradition, plain and dense
+   IDEA a CV page that reads like a well-set paper: text, figures, links
+   PICTURE each paper's own figure as its thumbnail
+   COLOUR white, near-black ink, classic link blue, pale yellow for highlighted papers
+   TYPE Inter Tight for the name, Inter for everything else
+   LAYOUT 800px column: bio left / portrait right, then news, papers as figure + text rows. Phone: portrait first, figures above text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#1f2023,#e6e7e9);--muted:light-dark(#5f636b,#a0a4ab);--line:light-dark(#e6e7ea,#2a2c31);--link:light-dark(#1765c4,#6aa8ff);--hover:light-dark(#d9771e,#f2b33d);--hl:light-dark(#fffbe3,#24221a);--code:light-dark(#f5f6f7,#1b1c20)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.page{max-width:840px;margin:0 auto;padding:clamp(36px,6vw,64px) max(5vw,16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
+a{color:var(--link);text-decoration:none}
+a:hover{color:var(--hover)}
+h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:40px;align-items:center}
+.name{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(34px,5vw,44px);font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:0 0 18px;text-align:center}
+.intro p{margin:0 0 14px}
+.contact{text-align:center;margin-top:18px;font-size:15px}
+.contact a{white-space:nowrap}
+.contact .sep{color:var(--line);margin:0 4px}
+.portrait{width:200px;height:200px;border-radius:50%;object-fit:cover;display:block}
+section{margin-top:44px}
+.lead{margin:0 0 18px;color:var(--ink)}
+.news{list-style:none;padding:0;margin:0}
+.news li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:14px;padding:5px 0}
+.news time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:20px 16px;margin:0 -16px;border-radius:6px;align-items:center}
+.paper.hl{background:var(--hl)}
+.paper+.paper{margin-top:6px}
+.thumb{background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;height:160px;padding:6px;border:1px solid var(--line)}
+.thumb img{max-height:100%;width:auto;max-width:100%;display:block}
+.paper .title{font-weight:600;font-size:16px;line-height:1.35}
+.au{margin:4px 0 0;color:var(--ink)}
+.au b{font-weight:600}
+.venue{margin:2px 0 0;font-style:italic;color:var(--muted)}
+.venue .tag{font-style:normal;font-size:12px;font-weight:600;color:var(--hover);margin-left:6px}
+.lk{margin:4px 0 0}
+.lk a,.lk button{font:inherit;color:var(--link);background:none;border:0;padding:0;cursor:pointer}
+.lk a:hover,.lk button:hover{color:var(--hover)}
+.lk .sep{color:var(--muted);margin:0 2px}
+.paper p.sum{margin:8px 0 0}
+.bib{margin-top:10px;position:relative}
+.bib pre{margin:0;padding:12px 14px;background:var(--code);border:1px solid var(--line);border-radius:6px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre}
+.bib .copy{position:absolute;top:6px;right:6px;font:12px Inter,sans-serif;padding:4px 10px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.proj{padding:12px 0}
+.proj .title{font-weight:600}
+.proj p{margin:4px 0 0}
+.xp{width:100%;border-collapse:collapse}
+.xp td{padding:7px 0;vertical-align:top;border-top:1px solid var(--line)}
+.xp tr:first-child td{border-top:0}
+.xp td:first-child{color:var(--muted);white-space:nowrap;padding-right:22px;font-variant-numeric:tabular-nums;width:1%}
+.xp .org{color:var(--muted)}
+footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:640px){.intro{grid-template-columns:minmax(0,1fr);gap:20px}.portrait{width:150px;height:150px;margin:0 auto;order:-1}.intro>div:last-child{order:-1}.paper{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 12px;margin:0 -12px}.thumb{height:180px}.news li{grid-template-columns:minmax(0,1fr);gap:0}.xp td:first-child{padding-right:12px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="intro">
+  <div>
+    <h1 class="name">Andrea Proia</h1>
+    <p>I'm a PhD student in Data Science and Computation at the <a href="https://www.unibo.it/en" target="_blank" rel="noopener">University of Bologna</a>, where I work on the energy efficiency of large language model inference on high-performance computing systems.</p>
+    <p>Since 2025 I've also been an AI-HPC Research Fellow at Bologna. Before that I spent a year at <a href="https://www.cineca.it/en" target="_blank" rel="noopener">CINECA</a> and Leonardo S.p.A. as an industrial fellow on the EuroCC2 project, where I built <a href="https://github.com/Eurocc-Italy/Vectoria" target="_blank" rel="noopener">VECTORIA</a>, an open-source RAG pipeline that runs on the LEONARDO supercomputer. I did my master's in Artificial Intelligence and my bachelor's in Computer Engineering, both at Bologna.</p>
+    <div class="contact">
+      <a href="mailto:andrea.proia2@gmail.com">Email</a> <span class="sep">/</span> <a href="assets/Andrea_Proia_CV.pdf" target="_blank" rel="noopener">CV</a> <span class="sep">/</span> <a href="https://scholar.google.com/citations?user=FzNcJx8AAAAJ" target="_blank" rel="noopener">Scholar</a> <span class="sep">/</span> <a href="https://github.com/AndreP-git" target="_blank" rel="noopener">GitHub</a> <span class="sep">/</span> <a href="https://www.linkedin.com/in/andrea-proia/" target="_blank" rel="noopener">LinkedIn</a> <span class="sep">/</span> <a href="https://orcid.org/0009-0005-6367-762X" target="_blank" rel="noopener">ORCID</a>
+    </div>
+  </div>
+  <div>
+    <picture><source srcset="assets/andrea-proia.webp" type="image/webp"><img class="portrait" src="assets/andrea-proia.jpg" alt="Andrea Proia" width="200" height="200"></picture>
+  </div>
+</header>
+
+<section>
+  <h2>News</h2>
+  <ul class="news">
+    <li><time>Nov 2026</time><span><a href="https://arxiv.org/abs/2611.03330" target="_blank" rel="noopener">The SIMPLE Law</a> is out on arXiv.</span></li>
+    <li><time>May 2026</time><span>MACK appeared at <a href="https://ccgrid2026.cdms.westernsydney.edu.au/" target="_blank" rel="noopener">CCGrid 2026</a> in Sydney.</span></li>
+    <li><time>May 2026</time><span>SweetSpot appeared at ICPE 2026 in Florence.</span></li>
+    <li><time>Nov 2025</time><span>Started my PhD in Data Science and Computation at the University of Bologna.</span></li>
+    <li><time>Jan 2025</time><span>Joined the University of Bologna as an AI-HPC Research Fellow.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Research</h2>
+  <p class="lead">I'm interested in how much energy AI workloads actually use, and why. Most of my work builds analytical models of LLM inference energy from the compute and memory-access cost of the Transformer, and validates them on real serving stacks. Highlighted papers are the main line of that work.</p>
+
+  <div class="paper hl">
+    <div class="thumb"><img src="assets/fig-simple.png" alt="3D surface of energy efficiency over input and output tokens" loading="lazy"></div>
+    <div>
+      <a class="title" href="https://arxiv.org/abs/2611.03330" target="_blank" rel="noopener">The SIMPLE Law for Energy Cost of LLM Inference</a>
+      <p class="au">Hiari Pizzini Cavagna*, <b>Andrea Proia</b>*, Daniele Cesarini, Zeynep Kiziltan, Andrea Bartolini</p>
+      <p class="venue">arXiv preprint, 2026<span class="tag">under review</span></p>
+      <div class="lk"><a href="https://arxiv.org/abs/2611.03330" target="_blank" rel="noopener">arXiv</a> <span class="sep">/</span> <button type="button" data-bib="simple">bibtex</button></div>
+      <p class="sum">A closed-form, four-parameter law for the energy cost of dense decoder-only LLM inference. Because it is written in terms of architectural hyperparameters, it generalises across models without per-LLM fitting, and explains why agentic serving and long reasoning budgets cost what they do.</p>
+      <div class="bib" id="bib-simple" hidden></div>
+    </div>
+  </div>
+
+  <div class="paper hl">
+    <div class="thumb"><img src="assets/fig-sweetspot.png" alt="Aggregated energy efficiency heatmap over input and output tokens" loading="lazy"></div>
+    <div>
+      <a class="title" href="https://doi.org/10.1145/3777884.3797011" target="_blank" rel="noopener">SweetSpot: An Analytical Model for Predicting Energy Efficiency of LLM Inference</a>
+      <p class="au">Hiari Pizzini Cavagna*, <b>Andrea Proia</b>*, Giacomo Madella, Giovanni Battista Esposito, Francesco Antici, Daniele Cesarini, Zeynep Kiziltan, Andrea Bartolini</p>
+      <p class="venue">ICPE, 2026</p>
+      <div class="lk"><a href="https://doi.org/10.1145/3777884.3797011" target="_blank" rel="noopener">paper</a> <span class="sep">/</span> <a href="https://arxiv.org/abs/2602.05695" target="_blank" rel="noopener">arXiv</a> <span class="sep">/</span> <button type="button" data-bib="sweetspot">bibtex</button></div>
+      <p class="sum">Energy per token is not linear in sequence length: efficiency peaks at short inputs and medium-length outputs. SweetSpot models this from the quadratic cost of prefill and the linear cost of decoding, and locates the peak with a 1.79% mean error across 13 LLMs on H100s.</p>
+      <div class="bib" id="bib-sweetspot" hidden></div>
+    </div>
+  </div>
+
+  <div class="paper">
+    <div class="thumb"><img src="assets/fig-mack.png" alt="MACK training and inference pipeline" loading="lazy"></div>
+    <div>
+      <a class="title" href="https://doi.org/10.1109/CCGRID68966.2026.00030" target="_blank" rel="noopener">Automated Configuration of Power-Management Knobs for Optimal HPC Job Executions</a>
+      <p class="au">Francesco Antici, <b>Andrea Proia</b>, Ryoma Ohara, Toshihiro Hanawa, Zeynep Kiziltan, Andrea Bartolini, Jens Domke</p>
+      <p class="venue">CCGrid, 2026</p>
+      <div class="lk"><a href="https://doi.org/10.1109/CCGRID68966.2026.00030" target="_blank" rel="noopener">paper</a> <span class="sep">/</span> <button type="button" data-bib="mack">bibtex</button></div>
+      <p class="sum">HPC users rarely set power-management knobs well. MACK predicts a job's performance class from its submission script and rewrites the script with the right configuration before it runs, saving up to 18% energy and 6% time per job.</p>
+      <div class="bib" id="bib-mack" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Software</h2>
+  <div class="proj">
+    <a class="title" href="https://github.com/Eurocc-Italy/Vectoria" target="_blank" rel="noopener">VECTORIA</a>
+    <p>An end-to-end retrieval-augmented generation pipeline for question answering over private documentation, built at CINECA for the EuroCC2 project and deployed on LEONARDO.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <table class="xp">
+    <tr><td>2025 – now</td><td>PhD student, Data Science and Computation <span class="org">· University of Bologna</span></td></tr>
+    <tr><td>2025 – now</td><td>AI-HPC Research Fellow <span class="org">· University of Bologna</span></td></tr>
+    <tr><td>2024 – 2025</td><td>AI-HPC Applied Researcher <span class="org">· CINECA – Leonardo S.p.A.</span></td></tr>
+    <tr><td>2020 – 2023</td><td>M.Eng. in Artificial Intelligence <span class="org">· University of Bologna</span></td></tr>
+    <tr><td>2017 – 2020</td><td>B.Eng. in Computer Science and Engineering <span class="org">· University of Bologna</span></td></tr>
+  </table>
+</section>
+
+<footer>
+  <span>Last updated December 2026</span>
+  <span>Layout inspired by <a href="https://jonbarron.info" target="_blank" rel="noopener">Jon Barron's website</a></span>
+</footer>
+
+</div>
+
+<script>
+{
+  const bib = {
+    simple: `@article{pizzinicavagna2026simple,
+  title   = {The {SIMPLE} Law for Energy Cost of {LLM} Inference},
+  author  = {Pizzini Cavagna, Hiari and Proia, Andrea and Cesarini, Daniele and Kiziltan, Zeynep and Bartolini, Andrea},
+  journal = {arXiv preprint arXiv:2611.03330},
+  year    = {2026}
+}`,
+    sweetspot: `@inproceedings{pizzinicavagna2026sweetspot,
+  title     = {{SweetSpot}: An Analytical Model for Predicting Energy Efficiency of {LLM} Inference},
+  author    = {Pizzini Cavagna, Hiari and Proia, Andrea and Madella, Giacomo and Esposito, Giovanni Battista and Antici, Francesco and Cesarini, Daniele and Kiziltan, Zeynep and Bartolini, Andrea},
+  booktitle = {Proceedings of the 17th ACM/SPEC International Conference on Performance Engineering (ICPE)},
+  pages     = {83--95},
+  year      = {2026},
+  publisher = {ACM},
+  doi       = {10.1145/3777884.3797011}
+}`,
+    mack: `@inproceedings{antici2026mack,
+  title     = {Automated Configuration of Power-Management Knobs for Optimal {HPC} Job Executions},
+  author    = {Antici, Francesco and Proia, Andrea and Ohara, Ryoma and Hanawa, Toshihiro and Kiziltan, Zeynep and Bartolini, Andrea and Domke, Jens},
+  booktitle = {2026 IEEE 26th International Symposium on Cluster, Cloud and Internet Computing (CCGrid)},
+  pages     = {210--220},
+  year      = {2026},
+  publisher = {IEEE},
+  doi       = {10.1109/CCGRID68966.2026.00030}
+}`
+  };
+  document.querySelectorAll('[data-bib]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.bib, box = document.getElementById('bib-' + key);
+      if (!box.firstChild) {
+        const pre = document.createElement('pre'); pre.textContent = bib[key];
+        const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'copy'; cp.textContent = 'Copy';
+        cp.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(bib[key]); cp.textContent = 'Copied'; }
+          catch (e) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); cp.textContent = 'Selected'; }
+          setTimeout(() => { cp.textContent = 'Copy'; }, 1600);
+        });
+        box.append(pre, cp);
+      }
+      box.hidden = !box.hidden;
+    });
+  });
+}
+</script>
+</body>
+</html>
